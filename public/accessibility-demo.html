@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility A-Z Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; }
+    .visually-hidden { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .skip-link { position: absolute; left: 0; top: 0; background: #000; color: #fff; padding: 8px; z-index: 100; }
+    .focus-outline:focus { outline: 2px solid #1976d2; }
+    .aria-live-demo { margin: 16px 0; padding: 8px; border: 1px dashed #888; }
+  </style>
+</head>
+<body>
+  <!-- A: ARIA attributes -->
+  <nav aria-label="Main Navigation">
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <ul>
+      <li><a href="#home" class="focus-outline">Home</a></li>
+      <li><a href="#about" class="focus-outline">About</a></li>
+      <li><a href="#contact" class="focus-outline">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- B: Button with accessible label -->
+  <button aria-label="Close" class="focus-outline">&times;</button>
+
+  <!-- C: Color contrast -->
+  <div style="background:#222; color:#fff; padding:8px;">High contrast text for readability</div>
+
+  <!-- D: Descriptive alt text for images -->
+  <img src="https://via.placeholder.com/150" alt="Placeholder image of a blue square" />
+
+  <!-- E: Error message with role="alert" -->
+  <div role="alert" style="color:red;">Error: Please enter a valid email address.</div>
+
+  <!-- F: Form with labels and fieldset -->
+  <form aria-labelledby="formTitle">
+    <h2 id="formTitle">Contact Form</h2>
+    <fieldset>
+      <legend>Personal Info</legend>
+      <label for="name">Name:</label>
+      <input id="name" name="name" type="text" required class="focus-outline" />
+      <br>
+      <label for="email">Email:</label>
+      <input id="email" name="email" type="email" required class="focus-outline" />
+    </fieldset>
+    <button type="submit" class="focus-outline">Submit</button>
+  </form>
+
+  <!-- G: Grouping related elements with fieldset/legend -->
+  <fieldset>
+    <legend>Choose your favorite color</legend>
+    <label><input type="radio" name="color" value="red" class="focus-outline"> Red</label>
+    <label><input type="radio" name="color" value="blue" class="focus-outline"> Blue</label>
+    <label><input type="radio" name="color" value="green" class="focus-outline"> Green</label>
+  </fieldset>
+
+  <!-- H: Headings for structure -->
+  <main id="main">
+    <h1>Accessibility Demo</h1>
+    <h2>Section Heading</h2>
+    <h3>Subsection Heading</h3>
+  </main>
+
+  <!-- I: Icon with aria-hidden -->
+  <span aria-hidden="true">🔔</span>
+
+  <!-- J: Jump links (skip navigation) -->
+  <a href="#formTitle" class="focus-outline">Jump to Contact Form</a>
+
+  <!-- K: Keyboard navigation (tabindex) -->
+  <div tabindex="0" class="focus-outline">Focusable div for keyboard users</div>
+
+  <!-- L: Live region for dynamic updates -->
+  <div aria-live="polite" class="aria-live-demo" id="liveRegion">No new notifications.</div>
+  <button onclick="document.getElementById('liveRegion').textContent='New message received!'" class="focus-outline">Simulate Notification</button>
+
+  <!-- M: Meaningful link text -->
+  <a href="https://www.w3.org/WAI/" target="_blank" rel="noopener" class="focus-outline">Learn more about web accessibility at W3C</a>
+
+  <!-- N: Native HTML elements (semantic) -->
+  <nav>...</nav>
+  <main>...</main>
+  <footer>...</footer>
+
+  <!-- O: Ordered list for steps -->
+  <ol>
+    <li>Step one</li>
+    <li>Step two</li>
+    <li>Step three</li>
+  </ol>
+
+  <!-- P: Progress bar with aria-valuenow -->
+  <div role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width:200px; background:#eee;">
+    <div style="width:70%; background:#1976d2; color:#fff;">70%</div>
+  </div>
+
+  <!-- Q: Quotes with blockquote -->
+  <blockquote cite="https://www.w3.org/WAI/">
+    "Web accessibility means that websites, tools, and technologies are designed and developed so that people with disabilities can use them."
+  </blockquote>
+
+  <!-- R: Required fields -->
+  <input type="text" aria-required="true" placeholder="Required field" class="focus-outline" />
+
+  <!-- S: Skip to main content link (already at top) -->
+
+  <!-- T: Table with headers -->
+  <table border="1">
+    <caption>Accessible Table Example</caption>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Alice</td>
+        <td>Developer</td>
+      </tr>
+      <tr>
+        <td>Bob</td>
+        <td>Designer</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- U: Use of aria-describedby -->
+  <input id="descInput" aria-describedby="descHelp" class="focus-outline" />
+  <small id="descHelp">This field is for your username.</small>
+
+  <!-- V: Visually hidden text for screen readers -->
+  <span class="visually-hidden">Screen reader only text</span>
+
+  <!-- W: Warning message with role="alert" -->
+  <div role="alert" style="color:orange;">Warning: Password is weak.</div>
+
+  <!-- X: Extra information with aria-expanded -->
+  <button aria-expanded="false" aria-controls="extraInfo" onclick="var e=document.getElementById('extraInfo'); var b=this; if(e.style.display==='block'){e.style.display='none';b.setAttribute('aria-expanded','false');}else{e.style.display='block';b.setAttribute('aria-expanded','true');}">Show more</button>
+  <div id="extraInfo" style="display:none;">Here is some extra information.</div>
+
+  <!-- Y: YouTube video with title and transcript -->
+  <iframe width="300" height="200" src="https://www.youtube.com/embed/20SHvU2PKsM" title="Accessibility in React" allowfullscreen></iframe>
+  <details>
+    <summary>Transcript</summary>
+    <p>This video explains accessibility concepts in React applications.</p>
+  </details>
+
+  <!-- Z: Zoomable text (user-scalable viewport) -->
+  <p style="font-size:1.2em;">You can zoom this page using browser controls.</p>
+
+</body>
+</html>

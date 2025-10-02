@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility Inputs Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; }
+    .visually-hidden { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .focus-outline:focus { outline: 2px solid #1976d2; }
+    fieldset { margin-bottom: 16px; }
+    label { margin-right: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Accessibility Inputs Demo</h1>
+  <p>This file demonstrates accessible input elements, including incomplete and complete examples for interview practice.</p>
+
+  <!-- 1. Image with missing alt -->
+  <img src="https://via.placeholder.com/100" alt="" /> <!-- Incomplete: missing alt text -->
+  <img src="https://via.placeholder.com/100" alt="Blue square placeholder image" /> <!-- Complete -->
+
+  <!-- 2. Button with no label -->
+  <button></button> <!-- Incomplete: no label -->
+  <button aria-label="Close">&times;</button> <!-- Complete -->
+
+  <!-- 3. Input with no label -->
+  <input type="text" /> <!-- Incomplete: no label -->
+  <label for="name">Name:</label>
+  <input id="name" type="text" /> <!-- Complete -->
+
+  <!-- 4. Checkbox with no label -->
+  <input type="checkbox" /> <!-- Incomplete: no label -->
+  <label><input type="checkbox" /> Accept Terms</label> <!-- Complete -->
+
+  <!-- 5. Radio buttons with no group label -->
+  <input type="radio" name="color" value="red" /> Red
+  <input type="radio" name="color" value="blue" /> Blue
+  <!-- Incomplete: no group label -->
+  <fieldset>
+    <legend>Choose a color</legend>
+    <label><input type="radio" name="color2" value="red" /> Red</label>
+    <label><input type="radio" name="color2" value="blue" /> Blue</label>
+  </fieldset> <!-- Complete -->
+
+  <!-- 6. Select with no label -->
+  <select>
+    <option>Option 1</option>
+    <option>Option 2</option>
+  </select> <!-- Incomplete: no label -->
+  <label for="select1">Choose an option:</label>
+  <select id="select1">
+    <option>Option 1</option>
+    <option>Option 2</option>
+  </select> <!-- Complete -->
+
+  <!-- 7. Textarea with no label -->
+  <textarea></textarea> <!-- Incomplete: no label -->
+  <label for="comments">Comments:</label>
+  <textarea id="comments"></textarea> <!-- Complete -->
+
+  <!-- 8. Input with no required indication -->
+  <label for="email">Email:</label>
+  <input id="email" type="email" /> <!-- Incomplete: not marked required -->
+  <label for="email2">Email (required):</label>
+  <input id="email2" type="email" required aria-required="true" /> <!-- Complete -->
+
+  <!-- 9. Input with no error message -->
+  <label for="username">Username:</label>
+  <input id="username" type="text" /> <!-- Incomplete: no error message -->
+  <div role="alert" style="color:red;">Error: Username is required.</div> <!-- Complete -->
+
+  <!-- 10. Input with no description -->
+  <input id="descInput" /> <!-- Incomplete: no description -->
+  <input id="descInput2" aria-describedby="descHelp" />
+  <small id="descHelp">This field is for your username.</small> <!-- Complete -->
+
+  <!-- 11. Input with no autocomplete -->
+  <input type="text" /> <!-- Incomplete: no autocomplete -->
+  <input type="text" autocomplete="name" /> <!-- Complete -->
+
+  <!-- 12. Input with no tabindex -->
+  <input type="text" /> <!-- Incomplete: no tabindex -->
+  <input type="text" tabindex="0" /> <!-- Complete -->
+
+  <!-- 13. Input with no role -->
+  <div>Custom widget</div> <!-- Incomplete: no role -->
+  <div role="switch" aria-checked="false">Custom Switch</div> <!-- Complete -->
+
+  <!-- 14. Input with no aria-label -->
+  <input type="search" /> <!-- Incomplete: no aria-label -->
+  <input type="search" aria-label="Search" /> <!-- Complete -->
+
+  <!-- 15. Input with no placeholder -->
+  <input type="text" /> <!-- Incomplete: no placeholder -->
+  <input type="text" placeholder="Enter your name" /> <!-- Complete -->
+
+  <!-- 16. Input with no value -->
+  <input type="text" /> <!-- Incomplete: no value -->
+  <input type="text" value="Default value" /> <!-- Complete -->
+
+  <!-- 17. Input with no aria-invalid -->
+  <input type="text" /> <!-- Incomplete: no aria-invalid -->
+  <input type="text" aria-invalid="true" /> <!-- Complete -->
+
+  <!-- 18. Input with no aria-checked -->
+  <input type="checkbox" /> <!-- Incomplete: no aria-checked -->
+  <input type="checkbox" aria-checked="true" checked /> <!-- Complete -->
+
+  <!-- 19. Input with no aria-selected -->
+  <option>Option 1</option> <!-- Incomplete: no aria-selected -->
+  <option aria-selected="true">Option 2</option> <!-- Complete -->
+
+  <!-- 20. Input with no aria-hidden -->
+  <span>Visible text</span> <!-- Incomplete: no aria-hidden -->
+  <span aria-hidden="true">Hidden from screen readers</span> <!-- Complete -->
+
+  <!-- 21. Input with no aria-live -->
+  <div>No live updates</div> <!-- Incomplete: no aria-live -->
+  <div aria-live="polite">Live update: New message received!</div> <!-- Complete -->
+
+  <!-- 22. Input with no aria-describedby for help text -->
+  <input type="text" /> <!-- Incomplete: no aria-describedby -->
+  <input type="text" aria-describedby="helptext" />
+  <span id="helptext">This is help text for the input.</span> <!-- Complete -->
+
+  <!-- 23. Input with no aria-labelledby -->
+  <input type="text" /> <!-- Incomplete: no aria-labelledby -->
+  <input type="text" aria-labelledby="label1" />
+  <span id="label1">Label for input</span> <!-- Complete -->
+
+  <!-- 24. Input with no role="searchbox" -->
+  <input type="search" /> <!-- Incomplete: no role -->
+  <input type="search" role="searchbox" aria-label="Search" /> <!-- Complete -->
+
+  <!-- 25. Input with no aria-controls -->
+  <button>Show details</button> <!-- Incomplete: no aria-controls -->
+  <button aria-controls="details1" aria-expanded="false" onclick="var e=document.getElementById('details1'); var b=this; if(e.style.display==='block'){e.style.display='none';b.setAttribute('aria-expanded','false');}else{e.style.display='block';b.setAttribute('aria-expanded','true');}">Show details</button>
+  <div id="details1" style="display:none;">Here are the details.</div> <!-- Complete -->
+
+</body>
+</html>
