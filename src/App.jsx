@@ -23,6 +23,8 @@ import CustomHookCounter from './customhooks';
 import CounterComponent from './redux/CounterComponent';
 import ReduxExamin from './redux-examin/redux-examin';
 import InputSearchCmp from './inputSearch';
+import UseRefCmp from "./useRefCmp";
+import JsConceptsCmp from "./javascript-concepts/js-concepts";
 
 function App() {
 
@@ -32,7 +34,9 @@ function App() {
 
   return (
     <>
-      <SimpleApp />
+      {/* <SimpleApp /> */}
+      <JsConceptsCmp />
+      <UseRefCmp />
     </>
   )
 

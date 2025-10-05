@@ -1,0 +1,119 @@
+.useref-examples {
+  font-family: Arial, sans-serif;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.example {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.input-group {
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #555;
+}
+
+.note {
+  background-color: #fffde7;
+  padding: 10px;
+  border-left: 4px solid #ffd600;
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.example h2 {
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 15px;
+  border-bottom: 1px solid #ddd;
+  font-size: 1.2rem;
+}
+
+.example-content {
+  padding: 20px;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+button {
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #3a80d2;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.timer {
+  font-size: 24px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.drawing-canvas {
+  border: 1px solid #ccc;
+  background-color: #fff;
+  cursor: crosshair;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.custom-input {
+  border: 2px dashed #4a90e2;
+  background-color: #f8f8f8;
+}
+
+@media (max-width: 600px) {
+  .button-group {
+    flex-direction: column;
+  }
+}
